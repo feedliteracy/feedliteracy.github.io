@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How well does the algorithm know you?</title>
+<style>
+  body{background:#111;color:#f5f2ec;font-family:Georgia,serif;max-width:640px;margin:0 auto;padding:3rem 1.25rem;line-height:1.6}
+  h1{font-size:1.6rem;line-height:1.3}
+  a{color:#ffd27f}
+  .q{margin:1.1rem 0}
+  button{background:#8a1f1f;color:#f5f2ec;border:0;padding:.7rem 1.4rem;font-size:1rem;cursor:pointer;font-family:inherit}
+  .card{border:1px solid #333;padding:1.25rem;margin:1.5rem 0}
+  .small{color:#999;font-size:.9rem}
+  label{display:block;padding:.4rem 0;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>How well does the algorithm know you?</h1>
+<p>Ten questions. Scored in your browser. Nothing you answer leaves this page.</p>
+<div id="quiz"></div>
+<button id="score">See my score</button>
+<div id="result"></div>
+<p class="small"><a href="index.html">Back to The Silent Influencer</a></p>
+<script>
+var qs=[
+"Have you opened an app today before deciding to?",
+"Have you checked a notification within one minute of it arriving?",
+"Have you watched a video you did not search for, because it started on its own?",
+"Have you refreshed a feed twice in a row hoping for something new?",
+"Have you kept scrolling past the point where it stopped being fun?",
+"Have you bought something within a day of seeing an ad for it?",
+"Have you felt a small pull when a post of yours got no likes?",
+"Have you picked up your phone during a conversation this week?",
+"Have you lost track of time inside one app this month?",
+"Have you ever opened your phone for one thing and done another?"
+];
+var q=document.getElementById('quiz');
+qs.forEach(function(t,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<p>'+(i+1)+'. '+t+'</p><label><input type="radio" name="q'+i+'" value="1"> Yes</label><label><input type="radio" name="q'+i+'" value="0"> No</label>';
+  q.appendChild(d);
+});
+document.getElementById('score').onclick=function(){
+  var s=0,answered=0;
+  qs.forEach(function(_,i){var v=document.querySelector('input[name="q'+i+'"]:checked');if(v){answered++;s+=parseInt(v.value);}});
+  var r=document.getElementById('result');
+  if(answered<qs.length){r.innerHTML='<div class="card"><p>Answer all ten questions first.</p></div>';return;}
+  var card;
+  if(s<=2)card=['Rare air','The algorithm barely knows you. It is still learning, so stay hard to read. The Silent Influencer shows what it is looking for.'];
+  else if(s<=5)card=['Average reader','The algorithm has a working sketch of you. The Silent Influencer shows you the sketch, and how to smudge it.'];
+  else if(s<=8)card=['Well mapped','Your patterns are its patterns now. The Silent Influencer was written for exactly this score.'];
+  else card=['An open book','The system can call your next move better than you can. The Silent Influencer is where the comeback starts.'];
+  r.innerHTML='<div class="card"><h2>'+card[0]+': '+s+' out of 10</h2><p>'+card[1]+'</p><p><a href="https://www.amazon.com/dp/B0GPLQ2WM5">The Silent Influencer on Amazon</a></p><p class="small">Share it: scored '+s+' out of 10. How well does the algorithm know you?</p></div>';
+};
+</script>
+</body>
+</html>
